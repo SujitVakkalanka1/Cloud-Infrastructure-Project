@@ -1,0 +1,54 @@
+{
+  "users": [
+    {
+      "id": "usr-8f220e",
+      "fullName": "sujit",
+      "email": "sujitv@gmail.com",
+      "role": "admin",
+      "salt": "b21a8cdd42323f73ea0c1bd20a6e91ec",
+      "passwordHash": "bfdc1d24cf8cd5088d829accefee19db9890f6f542d5505abe77f5f3344f5368a1ec2debd4cec8a7fbd22f04293783c74509a6203627efd6b6fa55f45791c2c4",
+      "createdAt": "2026-12-04T08:30:05.501Z"
+    }
+  ],
+  "records": [
+    {
+      "id": "rec-9041",
+      "title": "Zero-downtime ALB connection draining validation",
+      "service": "edge-gateway",
+      "environment": "production",
+      "status": "verified",
+      "version": "v2.14.3",
+      "notes": "Verified 0 dropped requests across ap-south-1a and ap-south-1b during rolling swap.",
+      "rdsSubnet": "private-db-1a (10.0.21.0/24)",
+      "replicatedToAz": "ap-south-1b",
+      "updatedBy": "release-bot@deploypulse.io",
+      "updatedAt": "2026-12-04T02:10:40.636Z"
+    },
+    {
+      "id": "rec-9040",
+      "title": "Multi-stage ECR slim image cutover",
+      "service": "checkout-api",
+      "environment": "production",
+      "status": "verified",
+      "version": "v2.14.3",
+      "notes": "Reduced container size from 412 MB to 94 MB; CodeBuild scan passed with 0 critical CVEs.",
+      "rdsSubnet": "private-db-1a (10.0.21.0/24)",
+      "replicatedToAz": "ap-south-1b",
+      "updatedBy": "release-bot@deploypulse.io",
+      "updatedAt": "2026-12-04T01:13:40.636Z"
+    },
+    {
+      "id": "rec-9039",
+      "title": "RDS Multi-AZ synchronous standby failover drill",
+      "service": "ledger-worker",
+      "environment": "staging",
+      "status": "verified",
+      "version": "v2.14.2",
+      "notes": "Primary-to-standby promotion completed in 28s with automatic connection pool recovery.",
+      "rdsSubnet": "private-db-1a (10.0.21.0/24)",
+      "replicatedToAz": "ap-south-1b",
+      "updatedBy": "sre-audit@deploypulse.io",
+      "updatedAt": "2026-12-03T22:28:40.636Z"
+    }
+  ]
+}

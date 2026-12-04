@@ -1,0 +1,6 @@
+{
+  "name": "DeployPulse",
+  "description": "Live CI/CD pipeline tracker, zero-downtime rolling deployment probe, automated rollback simulator, Amazon RDS Multi-AZ logbook, and CloudWatch Auto Scaling control plane.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

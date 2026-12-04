@@ -1,0 +1,115 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --bg-canvas: #F3F2EE;
+  --bg-surface: #FAF9F6;
+  --bg-elevated: #FFFFFF;
+  --ink-primary: #111111;
+  --ink-muted: #5A5955;
+  --hairline: rgba(17, 17, 17, 0.1);
+  --accent: #2563EB;
+}
+
+.dark {
+  --bg-canvas: #0C0C0E;
+  --bg-surface: #141418;
+  --bg-elevated: #1B1B21;
+  --ink-primary: #F4F3EF;
+  --ink-muted: #9E9C94;
+  --hairline: rgba(244, 243, 239, 0.11);
+  --accent: #3B82F6;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  overflow-x: hidden;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Spotlight radial glow on cards */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 220ms ease;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(37, 99, 235, 0.09),
+    transparent 65%
+  );
+}
+
+.dark .spotlight-card::before {
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(59, 130, 246, 0.14),
+    transparent 65%
+  );
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+[data-motion="off"] .spotlight-card::before {
+  display: none;
+}
+
+/* Variable font breathing on row hover */
+.row-title-breathe {
+  transition: letter-spacing 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.group:hover .row-title-breathe {
+  letter-spacing: -0.01em;
+  transform: translateX(4px);
+}
+
+[data-motion="off"] .group:hover .row-title-breathe {
+  transform: none;
+  letter-spacing: inherit;
+}
+
+/* Viewfinder corner brackets matching yoshik.xyz */
+.viewfinder-corner {
+  position: fixed;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  z-index: 30;
+  border-color: rgba(17, 17, 17, 0.25);
+}
+
+.dark .viewfinder-corner {
+  border-color: rgba(244, 243, 239, 0.22);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}
