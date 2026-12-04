@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cloud-Based CI/CD Pipeline on AWS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#stage{position:fixed;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center}
+#stage section{position:absolute;inset:0;width:1920px;height:1080px;display:none}
+#stage section.active{display:flex}
+#hud{position:fixed;bottom:12px;left:0;right:0;text-align:center;color:#aaa;font:14px Inter,sans-serif;z-index:5}
+#hud button{background:#222;color:#eee;border:0;border-radius:6px;padding:6px 14px;margin:0 6px;cursor:pointer}
+section{padding:128px;box-sizing:border-box;font-family:'Inter',sans-serif;display:flex;flex-direction:column}
+.dark{background:#0F1B2D;color:#F4F1EA}
+.light{background:#F4F1EA;color:#0F1B2D}
+.accent{background:#FF9900;color:#0F1B2D}
+h1,h2,h3{font-family:'Space Grotesk','Inter',sans-serif;margin:0}
+h1{font-size:88px;line-height:1.08;font-weight:700}
+h2{font-size:64px;line-height:1.1;margin-bottom:56px;font-weight:700}
+h3{font-size:32px;line-height:1.2;margin-bottom:14px;font-weight:700}
+p{font-size:28px;line-height:1.4;margin:0}
+ul{font-size:26px;line-height:1.5;margin:0;padding-left:30px}
+.kicker{font-size:26px;letter-spacing:4px;text-transform:uppercase;color:#FF9900;margin-bottom:32px;font-weight:500}
+.light .kicker{color:#8A5200}
+.accent .kicker{color:#0F1B2D}
+.meta{font-size:28px;line-height:1.5;color:#C9C5BB}
+.row{display:flex;gap:32px}
+.card{flex:1;padding:36px;border-radius:20px;box-sizing:border-box}
+.light .card{background:#FBF9F4;border:2px solid #DDD7C8}
+.dark .card{background:#1B2B45}
+.accent .card{background:#0F1B2D;color:#F4F1EA}
+.step{flex:1;padding:24px;border-radius:20px;background:#1B2B45;box-sizing:border-box}
+.step h3{font-size:28px;color:#FF9900}
+.step p{font-size:24px;line-height:1.4}
+.num{font-family:'Space Grotesk',sans-serif;font-size:56px;font-weight:700;color:#FF9900;margin-bottom:12px;line-height:1}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px}
+.grid .card p{font-size:24px}
+.grid .card h3{font-size:28px}
+.lead{font-size:34px;line-height:1.4;max-width:1400px}
+.tag{font-size:24px;color:#FF9900;font-weight:500;margin-bottom:10px}
+
+</style></head><body>
+<div id="stage"><section id="cover" class="dark" style="justify-content:space-between">
+<div>
+<p class="kicker">Cloud Infrastructure and Services · 25CS2206E</p>
+<h1>Cloud-Based CI/CD Pipeline for Automated Application Deployment</h1>
+</div>
+<div class="row" style="gap:96px">
+<div><p class="meta"><b>Submitted by</b><br>V.Sujit · 2520090085<br>Ch Karthkeya · 2520080022</p></div>
+<div><p class="meta"><b>Team 23 · Section 12-A</b><br>A.Y. 2026-2027</p></div>
+<div><p class="meta"><b>Guide</b><br>Mrs. Divya Priya, Assistant Professor<br>Dept. of CSIT</p></div>
+</div>
+</section>
+<section id="why" class="light">
+<p class="kicker">The problem</p>
+<h2>Manual deployment does not scale</h2>
+<div class="row">
+<div class="card"><h3>Slow</h3><p>Every release depends on hand-run steps.</p></div>
+<div class="card"><h3>Error-prone</h3><p>Human steps cause mistakes and failed releases.</p></div>
+<div class="card"><h3>Inconsistent</h3><p>Environments drift apart between machines.</p></div>
+</div>
+<p class="lead" style="margin-top:64px">An AWS CI/CD pipeline, built on the Well-Architected Framework and the Shared Responsibility Model, automates build, test and deployment.</p>
+</section>
+<section id="flow" class="dark">
+<p class="kicker">Pipeline flow</p>
+<h2>From code push to live deployment</h2>
+<div class="row" style="gap:24px">
+<div class="step"><div class="num">1</div><h3>GitHub</h3><p>A code push triggers the pipeline.</p></div>
+<div class="step"><div class="num">2</div><h3>CodePipeline</h3><p>Orchestrates every stage.</p></div>
+<div class="step"><div class="num">3</div><h3>CodeBuild</h3><p>Runs unit tests, builds a multi-stage Docker image.</p></div>
+<div class="step"><div class="num">4</div><h3>Amazon ECR</h3><p>Stores the container image.</p></div>
+<div class="step"><div class="num">5</div><h3>Health gate</h3><p>Smoke and health checks must pass.</p></div>
+<div class="step"><div class="num">6</div><h3>CodeDeploy</h3><p>Deploys to EC2 in an Auto Scaling Group.</p></div>
+</div>
+<p class="lead" style="margin-top:56px">Rolling deployment with zero downtime. A failed health check triggers rollback.</p>
+</section>
+<section id="network" class="light">
+<p class="kicker">Architecture</p>
+<h2>Multi-AZ VPC with public and private tiers</h2>
+<div class="row">
+<div class="card"><h3>Public subnets</h3><ul><li>Application Load Balancer</li><li>NAT Gateways</li></ul></div>
+<div class="card"><h3>Private subnets</h3><ul><li>EC2 instances in an Auto Scaling Group</li><li>Amazon RDS (Multi-AZ) database</li></ul></div>
+<div class="card"><h3>Storage</h3><ul><li>Amazon S3 for build artifacts and logs</li></ul></div>
+</div>
+<p class="lead" style="margin-top:64px">A custom VPC with planned CIDR ranges. Target-tracking scaling adjusts capacity to demand.</p>
+</section>
+<section id="services" class="dark">
+<p class="kicker">Toolset</p>
+<h2>AWS services used</h2>
+<div class="grid">
+<div class="card"><h3>Amazon EC2</h3><p>Hosts the application.</p></div>
+<div class="card"><h3>Amazon VPC</h3><p>Secure cloud networking.</p></div>
+<div class="card"><h3>Application Load Balancer</h3><p>Distributes incoming traffic.</p></div>
+<div class="card"><h3>EC2 Auto Scaling</h3><p>Adjusts capacity to demand.</p></div>
+<div class="card"><h3>Amazon ECR</h3><p>Stores Docker images.</p></div>
+<div class="card"><h3>AWS CodeDeploy</h3><p>Automates deployment to EC2.</p></div>
+<div class="card"><h3>Amazon CloudWatch</h3><p>Monitors logs, deployments and performance.</p></div>
+<div class="card"><h3>AWS IAM</h3><p>Manages access permissions.</p></div>
+<div class="card"><h3>GitHub Actions</h3><p>Additional tool automating the CI/CD workflow.</p></div>
+</div>
+</section>
+<section id="security" class="light">
+<p class="kicker">Operations</p>
+<h2>Secured, provisioned and monitored</h2>
+<div class="row">
+<div class="card"><h3>Security</h3><ul><li>Security Groups</li><li>Network ACLs</li><li>Least-privilege IAM roles</li><li>Secrets Manager</li><li>KMS and CloudTrail</li></ul></div>
+<div class="card"><h3>Infrastructure</h3><ul><li>Provisioned with Terraform</li><li>Reproducible environments</li><li>Costs tracked with AWS Budgets</li></ul></div>
+<div class="card"><h3>Monitoring</h3><ul><li>CloudWatch deployment and app logs</li><li>CPU, memory and disk</li><li>ALB target health</li><li>Alarms for failures</li></ul></div>
+</div>
+</section>
+<section id="outcomes" class="accent">
+<p class="kicker">Expected outcomes</p>
+<h2>What the project delivers</h2>
+<div class="row" style="gap:24px">
+<div class="card"><h3>Reliable releases</h3></div>
+<div class="card"><h3>Fast rollback</h3></div>
+<div class="card"><h3>Reproducible infrastructure</h3></div>
+<div class="card"><h3>Stronger security</h3></div>
+<div class="card"><h3>Optimized cloud cost</h3></div>
+</div>
+<p class="lead" style="margin-top:64px">Live demo: an application update flows through the pipeline as a zero-downtime rolling deployment.</p>
+</section>
+</div>
+<div id="hud"><button onclick="go(-1)">&larr; Prev</button><span id="n"></span><button onclick="go(1)">Next &rarr;</button><button onclick="fs()">Fullscreen</button></div>
+<script>
+const S=[...document.querySelectorAll('#stage section')];let i=0;
+function show(){S.forEach((s,k)=>s.classList.toggle('active',k===i));document.getElementById('n').textContent=(i+1)+' / '+S.length;history.replaceState(null,'','#'+(i+1))}
+function go(d){i=Math.max(0,Math.min(S.length-1,i+d));show()}
+function fs(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+function fit(){const k=Math.min(innerWidth/1920,(innerHeight-40)/1080);document.getElementById('stage').style.transform='translate(-50%,-50%) scale('+k+')'}
+addEventListener('resize',fit);
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key))go(1);if(['ArrowLeft','PageUp'].includes(e.key))go(-1);if(e.key==='Home'){i=0;show()}if(e.key==='End'){i=S.length-1;show()}if(e.key==='f')fs()});
+addEventListener('click',e=>{if(!e.target.closest('#hud'))go(e.clientX>innerWidth/2?1:-1)});
+let h=parseInt(location.hash.slice(1));if(h>=1&&h<=S.length)i=h-1;
+fit();show();
+</script></body></html>
